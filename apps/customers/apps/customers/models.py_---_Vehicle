@@ -1,0 +1,25 @@
+class Vehicle(BaseModel):
+    """A vehicle owned by a customer."""
+
+    customer = models.ForeignKey(Customer, on_delete=models.CASCADE,
+                                  related_name="vehicles")
+
+    vin   = models.CharField(max_length=17, blank=True)
+    year  = models.PositiveSmallIntegerField()
+    make  = models.CharField(max_length=100)
+    model = models.CharField(max_length=100)
+    trim  = models.CharField(max_length=100, blank=True)
+    color = models.CharField(max_length=50, blank=True)
+    license_plate  = models.CharField(max_length=20, blank=True)
+    license_region = models.CharField(max_length=10, blank=True)  # province/state
+    mileage        = models.PositiveIntegerField(null=True, blank=True)  # km or miles
+
+    is_primary = models.BooleanField(default=False)   # customer's main vehicle
+    notes      = models.TextField(blank=True)
+
+    class Meta:
+        db_table = "vehicles"
+        ordering = ["-is_primary", "-created_at"]
+
+    def __str__(self) -> str:
+        return f"{self.year} {self.make} {self.model}"

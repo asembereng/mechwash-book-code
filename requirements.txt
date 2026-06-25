@@ -1,0 +1,49 @@
+# Django core
+Django==5.1.*
+django-environ==0.11.*
+psycopg[binary]==3.2.*
+
+# ASGI / real-time
+channels==4.*
+channels-redis==4.*
+daphne==4.*
+
+# Task queue
+celery==5.*
+redis==5.*
+django-celery-beat==2.*
+django-celery-results==2.*
+
+# Auth helpers
+django-allauth==65.*
+
+# REST (optional)
+djangorestframework==3.15.*
+
+# Payments
+stripe==11.*
+
+# SMS
+twilio==9.*
+
+# Storage
+django-storages[s3]==1.14.*
+boto3==1.35.*
+
+# Images
+Pillow==11.*
+
+# Monitoring
+sentry-sdk[django]==2.*
+
+# Utilities
+whitenoise==6.*
+gunicorn==23.*
+
+# Dev only
+django-debug-toolbar==4.*
+factory-boy==3.*
+faker==28.*
+pytest-django==4.*
+pytest-cov==5.*
+pre-commit==3.*

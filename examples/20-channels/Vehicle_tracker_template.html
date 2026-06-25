@@ -1,0 +1,54 @@
+{# templates/bookings/tracker.html #}
+{% extends "public_base.html" %}
+{% block content %}
+
+<div class="max-w-md mx-auto mt-12 p-6">
+  <h1 class="text-2xl font-bold mb-6">Your Vehicle Status</h1>
+
+  <div id="status-display" class="p-4 rounded-lg bg-blue-50">
+    <p class="text-gray-600">Connecting...</p>
+  </div>
+</div>
+
+<script>
+  const confirmation = "{{ confirmation_number }}";
+  const ws = new WebSocket(
+    `wss://${window.location.host}/ws/tracker/${confirmation}/`
+  );
+
+  const STATUS_LABELS = {
+    pending:     "Waiting to check in",
+    checked_in:  "Checked in",
+    in_progress: "Work in progress",
+    ready:       "Ready for pickup!",
+    paid:        "Complete",
+  };
+
+  const STATUS_CLASSES = {
+    pending:     "bg-gray-100 text-gray-700",
+    checked_in:  "bg-blue-100 text-blue-700",
+    in_progress: "bg-yellow-100 text-yellow-700",
+    ready:       "bg-green-100 text-green-700",
+    paid:        "bg-green-200 text-green-800",
+  };
+
+  ws.onmessage = (event) => {
+    const data   = JSON.parse(event.data);
+    const status = data.status;
+    const el     = document.getElementById("status-display");
+
+    el.className = `p-4 rounded-lg font-medium text-center ${STATUS_CLASSES[status] || ""}`;
+    el.textContent = STATUS_LABELS[status] || status;
+
+    // Celebrate when ready!
+    if (status === "ready") {
+      confetti({ particleCount: 150, spread: 80, origin: { y: 0.6 } });
+    }
+  };
+
+  ws.onerror = () => {
+    document.getElementById("status-display").textContent = "Connection lost. Refreshing...";
+    setTimeout(() => window.location.reload(), 3000);
+  };
+</script>
+{% endblock %}

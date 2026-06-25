@@ -1,0 +1,52 @@
+{# templates/work_orders/partials/kanban_card.html #}
+{% load work_order_tags %}
+
+<div class="card hover:shadow-md transition-shadow cursor-pointer"
+     hx-get="{% url 'work_orders:detail' order.id %}"
+     hx-target="#main-panel"
+     hx-push-url="true">
+
+  <!-- Header: WO number + priority badge -->
+  <div class="flex items-center justify-between mb-2">
+    <span class="font-mono text-sm font-semibold text-gray-700">
+      {{ order.number }}
+    </span>
+    {% if order.priority > 0 %}
+      <span class="text-xs bg-red-100 text-red-700 px-1.5 py-0.5 rounded">
+        PRIORITY
+      </span>
+    {% endif %}
+  </div>
+
+  <!-- Customer and vehicle -->
+  <p class="text-sm font-medium text-gray-900">
+    {{ order.customer.get_full_name }}
+  </p>
+  <p class="text-xs text-gray-500 mt-0.5">
+    {{ order.vehicle.year }} {{ order.vehicle.make }} {{ order.vehicle.model }}
+  </p>
+
+  <!-- Services summary -->
+  <p class="text-xs text-gray-500 mt-2">
+    {{ order.line_items.count }} service{{ order.line_items.count|pluralize }}
+    &middot;
+    ${{ order.total|floatformat:2 }}
+  </p>
+
+  <!-- Assigned technician and timing -->
+  <div class="flex items-center justify-between mt-3 pt-2 border-t border-gray-100">
+    {% if order.assigned_to %}
+      <span class="text-xs text-gray-500">
+        {{ order.assigned_to.first_name }}
+      </span>
+    {% else %}
+      <span class="text-xs text-gray-400 italic">Unassigned</span>
+    {% endif %}
+
+    {% if order.promised_at %}
+      <span class="text-xs {% if order.promised_at < now %}text-red-500{% else %}text-gray-400{% endif %}">
+        {% if order.promised_at < now %}Overdue{% else %}Due {{ order.promised_at|time:"g:i A" }}{% endif %}
+      </span>
+    {% endif %}
+  </div>
+</div>

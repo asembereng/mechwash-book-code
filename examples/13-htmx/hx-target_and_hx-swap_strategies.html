@@ -1,0 +1,16 @@
+{# hx-target: CSS selector for where to put the response #}
+hx-target="#my-div"              {# by ID #}
+hx-target=".results-container"  {# by class #}
+hx-target="closest tr"          {# closest ancestor matching selector #}
+hx-target="next .error-msg"     {# next sibling matching selector #}
+hx-target="this"                {# the element itself #}
+
+{# hx-swap: how to insert the response HTML #}
+hx-swap="innerHTML"    {# default: replace the target's inner HTML #}
+hx-swap="outerHTML"   {# replace the target element itself #}
+hx-swap="beforeend"   {# append to end of target (e.g. add a row) #}
+hx-swap="afterend"    {# insert after the target element #}
+hx-swap="delete"      {# delete the target (response ignored) #}
+
+{# Add transition timing for CSS animations #}
+hx-swap="outerHTML transition:true swap:200ms settle:100ms"

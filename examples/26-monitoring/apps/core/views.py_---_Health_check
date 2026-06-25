@@ -1,0 +1,31 @@
+from django.http import JsonResponse
+from django.db import connection, OperationalError
+import redis
+from django.conf import settings
+
+def health_check(request):
+    """
+    Returns 200 if the app and its dependencies are healthy.
+    Used by load balancers, Docker healthchecks, and uptime monitors.
+    """
+    checks = {}
+
+    # Database
+    try:
+        connection.ensure_connection()
+        checks["database"] = "ok"
+    except OperationalError:
+        checks["database"] = "error"
+
+    # Redis
+    try:
+        r = redis.from_url(settings.REDIS_URL)
+        r.ping()
+        checks["redis"] = "ok"
+    except Exception:
+        checks["redis"] = "error"
+
+    all_ok = all(v == "ok" for v in checks.values())
+    status  = 200 if all_ok else 503
+
+    return JsonResponse({"status": "ok" if all_ok else "error", **checks}, status=status)

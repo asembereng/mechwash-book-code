@@ -1,0 +1,22 @@
+{# In the booking form #}
+<div class="form-group">
+  <label class="label">Vehicle Type</label>
+  <select name="vehicle_type"
+          hx-get="{% url 'services:price' pk=service.pk %}"
+          hx-trigger="change"
+          hx-target="#service-price"
+          hx-swap="outerHTML">
+    <option value="">Select vehicle size...</option>
+    <option value="sedan">Sedan</option>
+    <option value="suv">SUV / Crossover</option>
+    <option value="truck">Truck / Pickup</option>
+    <option value="van">Van / Minivan</option>
+  </select>
+</div>
+
+<div class="mt-4">
+  <p class="text-sm text-gray-600">Service price:</p>
+  <span id="service-price" class="text-2xl font-bold text-gray-900">
+    ${{ service.base_price|floatformat:2 }}
+  </span>
+</div>

@@ -1,0 +1,53 @@
+import requests
+from django.core.cache import cache
+
+NHTSA_BASE_URL = "https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues"
+
+def decode_vin(vin: str) -> dict:
+    """
+    Decode a VIN using the free NHTSA vPIC API.
+    Results are cached in Redis for 7 days.
+
+    Returns: {"year": "2022", "make": "Toyota", "model": "Camry", ...}
+    Raises: ValueError if VIN is invalid or API is unreachable.
+    """
+    if not vin or len(vin) != 17:
+        raise ValueError("VIN must be exactly 17 characters")
+
+    vin = vin.upper()
+    cache_key = f"vin_decode:{vin}"
+
+    # Check Redis cache first
+    cached = cache.get(cache_key)
+    if cached:
+        return cached
+
+    try:
+        response = requests.get(
+            f"{NHTSA_BASE_URL}/{vin}",
+            params={"format": "json"},
+            timeout=5,
+        )
+        response.raise_for_status()
+    except requests.RequestException as e:
+        raise ValueError(f"VIN lookup service unavailable: {e}") from e
+
+    data = response.json()
+    results = data.get("Results", [{}])[0]
+
+    if results.get("ErrorCode", "0") != "0":
+        raise ValueError(f"Invalid VIN: {results.get('ErrorText', 'Unknown error')}")
+
+    decoded = {
+        "year":  results.get("ModelYear", ""),
+        "make":  results.get("Make", "").title(),
+        "model": results.get("Model", "").title(),
+        "trim":  results.get("Trim", ""),
+        "body_class": results.get("BodyClass", ""),
+        "fuel_type":  results.get("FuelTypePrimary", ""),
+        "engine":     results.get("DisplacementL", ""),
+    }
+
+    # Cache for 7 days (VIN data doesn't change)
+    cache.set(cache_key, decoded, timeout=60 * 60 * 24 * 7)
+    return decoded

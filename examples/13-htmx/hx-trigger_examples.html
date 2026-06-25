@@ -1,0 +1,30 @@
+{# Default: click for buttons/links, submit for forms, change for inputs #}
+<button hx-get="/search/">Click me</button>
+
+{# Debounced keyup (search-as-you-type, waits 300ms after last keystroke) #}
+<input hx-get="/customers/search/"
+       hx-trigger="keyup changed delay:300ms"
+       hx-target="#results" />
+
+{# Load on page mount (useful for lazy-loading data) #}
+<div hx-get="/dashboard/stats/"
+     hx-trigger="load">
+  Loading...
+</div>
+
+{# Poll every 5 seconds (live updates) #}
+<div hx-get="/work-orders/active/count/"
+     hx-trigger="every 5s"
+     hx-target="this"
+     hx-swap="innerHTML">
+  -- active jobs
+</div>
+
+{# Trigger after another element changes (using events) #}
+<select name="service_id"
+        hx-get="/services/price/"
+        hx-trigger="change"
+        hx-target="#price-display"
+        hx-include="[name='vehicle_id']">  {# include another field's value #}
+  ...
+</select>

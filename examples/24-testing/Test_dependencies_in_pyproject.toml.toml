@@ -1,0 +1,10 @@
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-django>=4.9",
+    "factory-boy>=3.3",
+    "pytest-cov>=6",
+    "responses>=0.25",       # mock HTTP calls (Stripe, Twilio, NHTSA)
+    "pytest-xdist>=3.6",     # parallel test execution
+    "time-machine>=2.14",    # freeze time in tests
+]

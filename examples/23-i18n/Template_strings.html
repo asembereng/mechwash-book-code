@@ -1,0 +1,21 @@
+{% load i18n %}
+
+{# Simple string #}
+<h1>{% trans "Work Orders" %}</h1>
+
+{# String with variable context #}
+{% blocktrans with name=customer.first_name %}
+  Hello, {{ name }}!
+{% endblocktrans %}
+
+{# Plural form #}
+{% blocktrans count count=items|length %}
+  {{ count }} item
+{% plural %}
+  {{ count }} items
+{% endblocktrans %}
+
+{# Language toggle #}
+<a href="{% url 'set_language' %}" hx-boost="false">
+  {% if LANGUAGE_CODE == 'en' %}Espanol{% else %}English{% endif %}
+</a>

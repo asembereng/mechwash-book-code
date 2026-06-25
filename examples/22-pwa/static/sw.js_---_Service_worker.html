@@ -1,0 +1,65 @@
+const CACHE_NAME = "mechwash-v1";
+
+// Files to pre-cache (app shell)
+const APP_SHELL = [
+  "/",
+  "/static/css/output.css",
+  "/static/icons/icon-192.png",
+  "/offline/",   // offline fallback page
+];
+
+// ── Install: pre-cache the app shell ─────────────────────────────────────────
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL))
+  );
+  self.skipWaiting();   // activate immediately
+});
+
+// ── Activate: clean up old caches ────────────────────────────────────────────
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(
+        keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
+      )
+    )
+  );
+  self.clients.claim();
+});
+
+// ── Fetch: network-first for API, cache-first for assets ─────────────────────
+self.addEventListener("fetch", (event) => {
+  const url = new URL(event.request.url);
+
+  // Always network-first for Django views (POST must never be cached)
+  if (event.request.method !== "GET") {
+    return;   // pass through to network
+  }
+
+  // Cache-first for static assets
+  if (url.pathname.startsWith("/static/")) {
+    event.respondWith(
+      caches.match(event.request).then(
+        (cached) => cached || fetch(event.request)
+      )
+    );
+    return;
+  }
+
+  // Network-first for all Django pages, fallback to offline page
+  event.respondWith(
+    fetch(event.request)
+      .then((response) => {
+        // Cache successful GET responses
+        const clone = response.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+        return response;
+      })
+      .catch(() =>
+        caches.match(event.request).then(
+          (cached) => cached || caches.match("/offline/")
+        )
+      )
+  );
+});

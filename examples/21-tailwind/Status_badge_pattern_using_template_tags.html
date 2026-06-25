@@ -1,0 +1,8 @@
+{# templates/work_orders/partials/status_badge.html #}
+{% load work_order_tags %}
+<span class="
+  inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
+  {{ status|status_badge_class }}
+">
+  {{ status|status_label }}
+</span>

@@ -1,0 +1,12 @@
+{# In templates/base.html, above the main content #}
+{% if messages %}
+<div id="message-container" class="fixed top-4 right-4 z-50 space-y-2">
+  {% for message in messages %}
+  <div class="alert alert-{{ message.tags }} flex items-center gap-2
+              rounded-lg px-4 py-3 shadow-lg">
+    <span>{{ message }}</span>
+    <button onclick="this.parentElement.remove()" class="ml-auto">×</button>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}

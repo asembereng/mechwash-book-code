@@ -1,0 +1,2 @@
+# Must be set BEFORE any migrations exist
+AUTH_USER_MODEL = "accounts.User"

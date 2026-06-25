@@ -1,0 +1,23 @@
+{# templates/customers/partials/search_widget.html #}
+
+<div class="relative">
+  <input
+    type="search"
+    name="q"
+    placeholder="Search by name or phone..."
+    class="input-field w-full pl-10"
+    hx-get="{% url 'customers:search' %}"
+    hx-trigger="keyup changed delay:300ms"
+    hx-target="#search-results"
+    hx-indicator="#search-spinner"
+  />
+
+  <div id="search-spinner" class="htmx-indicator absolute right-3 top-3">
+    <svg class="animate-spin h-4 w-4 text-gray-400">...</svg>
+  </div>
+
+  <div id="search-results" class="absolute z-10 mt-1 w-full bg-white rounded-lg
+       shadow-lg border border-gray-200 max-h-64 overflow-y-auto">
+    {# HTMX replaces content here on each search #}
+  </div>
+</div>

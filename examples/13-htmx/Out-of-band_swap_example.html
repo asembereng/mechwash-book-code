@@ -1,0 +1,18 @@
+{# Server returns this from a single HTMX request: #}
+
+{# Primary target: updates the main content area #}
+<div id="status-section">
+  ... updated status card ...
+</div>
+
+{# OOB: also updates the header badge (on a different part of the page) #}
+<div id="active-jobs-badge" hx-swap-oob="true">
+  <span class="badge">{{ active_job_count }}</span>
+</div>
+
+{# OOB: also updates the notification bell #}
+<div id="notifications" hx-swap-oob="true">
+  {% if unread_count %}
+  <span class="notification-dot">{{ unread_count }}</span>
+  {% endif %}
+</div>

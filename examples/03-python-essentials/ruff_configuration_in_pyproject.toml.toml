@@ -1,0 +1,13 @@
+[tool.ruff]
+line-length = 100          # max line length (100 is a good balance)
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B", "SIM"]
+# E = PEP8 style errors
+# F = pyflakes (unused imports, undefined names)
+# I = isort (import ordering)
+# N = naming conventions (PEP8 names)
+# UP = pyupgrade (modernize syntax for Python 3.12+)
+# B = bugbear (common bugs)
+# SIM = simplify (code simplification suggestions)

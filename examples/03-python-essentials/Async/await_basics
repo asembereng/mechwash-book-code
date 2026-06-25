@@ -1,0 +1,21 @@
+import asyncio
+import httpx
+
+# Sync function (normal)
+def get_vin_data_sync(vin: str) -> dict:
+    with httpx.Client() as client:
+        response = client.get(f"https://api.example.com/vin/{vin}")
+        return response.json()
+
+# Async function (non-blocking)
+async def get_vin_data_async(vin: str) -> dict:
+    async with httpx.AsyncClient() as client:
+        response = await client.get(f"https://api.example.com/vin/{vin}")
+        return response.json()
+
+# Fetching multiple VINs concurrently (10x faster than sequential)
+async def decode_multiple_vins(vins: list[str]) -> list[dict]:
+    async with httpx.AsyncClient() as client:
+        tasks = [client.get(f"https://api.example.com/vin/{vin}") for vin in vins]
+        responses = await asyncio.gather(*tasks)
+        return [r.json() for r in responses]

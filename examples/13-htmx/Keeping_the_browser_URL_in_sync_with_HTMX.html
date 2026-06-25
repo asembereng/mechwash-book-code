@@ -1,0 +1,22 @@
+{# hx-push-url: update the browser URL bar after the HTMX request #}
+{# This enables browser back/forward navigation #}
+
+<a hx-get="/customers/{{ customer.pk }}/"
+   hx-target="#main-content"
+   hx-push-url="true">
+  {{ customer.display_name }}
+</a>
+
+{# Or: set a specific URL (useful when the request URL differs from the display URL) #}
+<button hx-post="/work-orders/{{ order.pk }}/check-in/"
+        hx-target="#main-content"
+        hx-push-url="/work-orders/{{ order.pk }}/">
+  Check In
+</button>
+
+{# In the view: you can also set the URL via the HX-Push-Url response header #}
+from django.http import HttpResponse
+
+response = render(request, "work_orders/partials/detail.html", {"order": order})
+response["HX-Push-Url"] = f"/work-orders/{order.pk}/"
+return response

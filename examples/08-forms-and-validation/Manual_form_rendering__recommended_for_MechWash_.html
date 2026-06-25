@@ -1,0 +1,34 @@
+{# templates/bookings/walk_in.html #}
+{% extends "base.html" %}
+{% block content %}
+
+<form method="POST" action="{% url 'bookings:create-walk-in' %}">
+  {% csrf_token %}  {# MANDATORY: Django rejects POST without this #}
+
+  {% if form.non_field_errors %}
+  <div class="alert alert-error">
+    {% for error in form.non_field_errors %}
+      <p>{{ error }}</p>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <div class="form-group">
+    <label for="{{ form.customer_phone.id_for_label }}">
+      {{ form.customer_phone.label }}
+    </label>
+    {{ form.customer_phone }}  {# renders the <input> widget #}
+    {% if form.customer_phone.errors %}
+      <p class="field-error">{{ form.customer_phone.errors.0 }}</p>
+    {% endif %}
+    {% if form.customer_phone.help_text %}
+      <p class="help-text">{{ form.customer_phone.help_text }}</p>
+    {% endif %}
+  </div>
+
+  {# ... other fields ... #}
+
+  <button type="submit" class="btn-primary">Create Walk-In</button>
+</form>
+
+{% endblock %}

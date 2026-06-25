@@ -1,0 +1,22 @@
+{# hx-get: send GET request to the URL when triggered #}
+<button hx-get="/work-orders/123/status-badge/"
+        hx-target="#status-badge"
+        hx-swap="outerHTML">
+  Refresh Status
+</button>
+
+{# hx-post: send POST request (auto-includes CSRF token via HtmxMiddleware) #}
+<button hx-post="/work-orders/123/assign/"
+        hx-vals='{"technician_id": "abc-uuid"}'
+        hx-target="#assignment-section"
+        hx-swap="innerHTML">
+  Assign Technician
+</button>
+
+{# hx-put, hx-patch, hx-delete: other HTTP methods #}
+<button hx-delete="/work-orders/123/line-items/456/"
+        hx-confirm="Remove this service?"
+        hx-target="closest tr"
+        hx-swap="outerHTML swap:500ms">
+  Remove
+</button>

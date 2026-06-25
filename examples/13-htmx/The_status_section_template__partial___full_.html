@@ -1,0 +1,36 @@
+{# templates/work_orders/partials/status_section.html #}
+<div id="status-section">
+  {% load mechwash_filters %}
+  {% status_badge order.status %}
+
+  <div class="flex gap-2 mt-4">
+    {% if order.status == "pending" %}
+    <button
+      hx-post="{% url 'work_orders:update-status' pk=order.pk %}"
+      hx-vals='{"status": "checked_in"}'
+      hx-target="#status-section"
+      hx-swap="outerHTML"
+      class="btn-primary">
+      Check In Vehicle
+    </button>
+    {% elif order.status == "checked_in" %}
+    <button
+      hx-post="{% url 'work_orders:update-status' pk=order.pk %}"
+      hx-vals='{"status": "in_progress"}'
+      hx-target="#status-section"
+      hx-swap="outerHTML"
+      class="btn-primary">
+      Start Work
+    </button>
+    {% elif order.status == "in_progress" %}
+    <button
+      hx-post="{% url 'work_orders:update-status' pk=order.pk %}"
+      hx-vals='{"status": "ready"}'
+      hx-target="#status-section"
+      hx-swap="outerHTML"
+      class="btn-primary">
+      Mark Ready for Pickup
+    </button>
+    {% endif %}
+  </div>
+</div>

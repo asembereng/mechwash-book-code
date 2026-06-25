@@ -1,0 +1,33 @@
+from twilio.rest import Client
+from twilio.base.exceptions import TwilioRestException
+from django.conf import settings
+import logging
+
+logger = logging.getLogger(__name__)
+
+def get_twilio_client() -> Client:
+    return Client(settings.TWILIO_ACCOUNT_SID, settings.TWILIO_AUTH_TOKEN)
+
+def send_sms(to_phone: str, body: str, from_phone: str = None) -> str | None:
+    """
+    Send an SMS message. Returns the Twilio message SID on success.
+    Raises TwilioRestException on failure.
+    """
+    from_phone = from_phone or settings.TWILIO_PHONE_NUMBER
+
+    # Truncate if over 160 chars (avoid multi-part SMS billing)
+    if len(body) > 160:
+        body = body[:157] + "..."
+
+    try:
+        client = get_twilio_client()
+        message = client.messages.create(
+            to=to_phone,
+            from_=from_phone,
+            body=body,
+        )
+        logger.info(f"SMS sent to {to_phone}: {message.sid}")
+        return message.sid
+    except TwilioRestException as e:
+        logger.error(f"Failed to send SMS to {to_phone}: {e}")
+        raise

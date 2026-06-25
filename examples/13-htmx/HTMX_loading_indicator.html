@@ -1,0 +1,18 @@
+{# hx-indicator points to an element that shows while the request is in-flight #}
+{# The element has class htmx-indicator (hidden by default) #}
+{# HTMX adds class htmx-request to make it visible during the request #}
+
+<button hx-post="/payment/capture/"
+        hx-target="#payment-section"
+        hx-indicator="#payment-spinner"
+        class="btn-primary relative">
+  Charge Card
+  <svg id="payment-spinner"
+       class="htmx-indicator animate-spin h-4 w-4 absolute right-2 top-3">
+    <use href="#icon-spinner" />
+  </svg>
+</button>
+
+{# CSS (in Tailwind): #}
+{# .htmx-indicator { display: none; } #}
+{# .htmx-request .htmx-indicator { display: inline; } #}

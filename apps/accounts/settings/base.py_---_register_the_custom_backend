@@ -1,0 +1,4 @@
+AUTHENTICATION_BACKENDS = [
+    "django.contrib.auth.backends.ModelBackend",  # password (default)
+    "apps.accounts.backends.PinBackend",           # PIN
+]

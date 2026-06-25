@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block title %}Bookings - {{ shop.name }}{% endblock %}
+
+{% block content %}
+<h1>Today's Bookings</h1>
+{% for booking in bookings %}
+  {# ... #}
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,27 @@
+{# Formatting #}
+{{ order.total|floatformat:2 }}     {# 149.00 #}
+{{ order.created_at|date:"M j, Y" }} {# Jun 24, 2026 #}
+{{ order.created_at|time:"g:i A" }} {# 3:45 PM #}
+{{ order.created_at|timesince }}    {# 2 hours ago #}
+
+{# String #}
+{{ customer.first_name|title }}      {# John #}
+{{ order.notes|truncatewords:20 }}   {# First 20 words... #}
+{{ shop.name|upper }}                {# JOE'S AUTO DETAIL #}
+{{ ""|default:"N/A" }}               {# N/A (when value is empty/falsy) #}
+
+{# Math #}
+{{ order.total|add:order.tip_amount }}
+{{ orders|length }}                  {# count of a list/queryset #}
+
+{# Safety (use with extreme caution on trusted content only) #}
+{{ invoice.html_notes|safe }}        {# renders HTML -- XSS risk if user-generated! #}
+
+{# Conditional rendering using ifequal shorthand #}
+{% if order.status == "ready" %}
+  <span class="badge-green">Ready for Pickup</span>
+{% elif order.status == "in_progress" %}
+  <span class="badge-yellow">In Progress</span>
+{% else %}
+  <span class="badge-gray">{{ order.get_status_display }}</span>
+{% endif %}

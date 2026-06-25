@@ -1,0 +1,6 @@
+{# Load the template tag library at the top of the template #}
+{% load mechwash_filters %}
+
+<p>{{ customer.phone|phone_format }}</p>
+<p>{{ order.total|currency:"USD" }}</p>
+{% status_badge order.status %}

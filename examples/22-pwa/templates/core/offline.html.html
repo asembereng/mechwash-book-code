@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="min-h-screen flex items-center justify-center">
+  <div class="text-center p-8">
+    <div class="text-6xl mb-4">Wi-Fi</div>
+    <h1 class="text-2xl font-bold text-gray-900 mb-2">You're Offline</h1>
+    <p class="text-gray-500 mb-6">
+      Check your connection and try again. Your recent data is still available.
+    </p>
+    <button onclick="window.location.reload()"
+            class="btn-primary">
+      Try Again
+    </button>
+  </div>
+</div>
+{% endblock %}

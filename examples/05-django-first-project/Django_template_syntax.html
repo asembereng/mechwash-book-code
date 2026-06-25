@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head><title>{{ shop.name }} - Bookings</title></head>
+<body>
+
+  {# This is a comment - not rendered in output #}
+
+  {# Variable output - auto-escaped for XSS protection #}
+  <h1>{{ page_title }}</h1>
+
+  {# For loop #}
+  {% for booking in bookings %}
+    <div class="booking-card">
+      <p>{{ booking.customer.display_name }}</p>
+      <p>{{ booking.service.name }}</p>
+      {# Date formatting filter #}
+      <p>{{ booking.scheduled_at|date:"D, M j, Y" }}</p>
+    </div>
+  {% empty %}
+    <p>No bookings yet. <a href="{% url 'bookings:create' %}">Create one?</a></p>
+  {% endfor %}
+
+  {# Conditional #}
+  {% if user.role == "owner" %}
+    <a href="{% url 'analytics:dashboard' %}">View Reports</a>
+  {% endif %}
+
+</body>
+</html>
